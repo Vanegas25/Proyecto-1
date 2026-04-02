@@ -1,6 +1,6 @@
 <?php
 
-require_once "conexion.php";
+require_once "../config/conexion.php";
 
 if (!empty($_POST['btnregistrar'])) {
 
@@ -16,7 +16,7 @@ if (!empty($_POST['btnregistrar'])) {
     $nombreImagen = $_FILES["imagen"]["name"];
     $tipoImagen = strtolower(pathinfo($nombreImagen, PATHINFO_EXTENSION));
     $tamañoImagen = $_FILES["imagen"]["size"];
-    $directorio = "imagenes/";
+    $directorio = $_SERVER['DOCUMENT_ROOT'] . "/Proyecto 1/imagenes/";
 
     if ($tipoImagen == "jpg" || $tipoImagen == "jpeg" || $tipoImagen == "png") {
 
@@ -30,12 +30,14 @@ if (!empty($_POST['btnregistrar'])) {
 
 
         $ruta = $directorio . $idRegistro . "." . $tipoImagen;
+        $rutaBD = $idRegistro . "." . $tipoImagen;
+
 
 
         if (move_uploaded_file($imagen, $ruta)) {
 
-    
-            $conexion->query("UPDATE productos SET imagen='$ruta' WHERE id='$idRegistro'");
+
+            $conexion->query("UPDATE productos SET imagen='$rutaBD' WHERE id='$idRegistro'");
 
             echo "<div class='alert alert-success'>Producto e imagen registrados correctamente 😎</div>";
         } else {
